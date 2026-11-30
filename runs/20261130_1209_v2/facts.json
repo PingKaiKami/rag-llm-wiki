@@ -1,0 +1,406 @@
+{
+  "1": [
+    {
+      "text": "大型語言模型可能給出錯誤、過時或籠統的資訊，也可能引用非權威來源、混淆術語，知識還有截止日期。",
+      "quote": "需要 RAG 的理由包括：LLM 可能給出錯誤、過時或籠統的資訊，可能引用非權威來源、混淆術語，而且知識有截止日期。",
+      "scope": "AWS 頁面的說法",
+      "page": "sources/01_aws_what_is_rag.md"
+    },
+    {
+      "text": "模型的訓練資料不會自己更新，所以它知道的事情只到某個日期為止。",
+      "quote": "另外，LLM 的訓練資料是靜態的，所以它的知識有截止日期。",
+      "scope": "AWS 頁面的說法",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "打個比方，模型像過度熱心的新進員工：不了解最新狀況，卻每題都很有自信地回答，會傷害使用者的信任。",
+      "quote": "LLM 像一個「過度熱心的新進員工」：不去了解最新狀況，但每個問題都很有自信地回答，這會傷害使用者的信任。",
+      "scope": "AWS 頁面使用的比喻",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "一篇綜述點出三個問題：幻覺（編造內容）、知識過時、推理過程不透明。",
+      "quote": "Gao 等人 2023 年的綜述則點出三個問題：幻覺（hallucination）、知識過時、推理不透明",
+      "scope": "Gao 等人 2023 年綜述的整理",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "讓模型先參考外部資料的好處有四個：成本效益、資訊較新、提升信任、開發者有更多控制權。",
+      "quote": "AWS 頁面列出四個好處：成本效益、資訊較新、提升信任、開發者有更多控制權。",
+      "scope": "AWS 頁面的說法，筆記沒有附數據",
+      "page": "sources/01_aws_what_is_rag.md"
+    }
+  ],
+  "2": [
+    {
+      "text": "RAG（檢索增強生成）是讓大型語言模型在回答前，先參考權威的外部知識庫，藉此用到特定領域或公司內部知識，而且不用重新訓練模型。",
+      "quote": "在回答之前，先去參考一個權威的外部知識庫，藉此接入特定領域或公司內部的知識，而且**不用重新訓練模型**。",
+      "scope": "AWS 頁面的定義；其他來源對重新訓練的說法不完全相同",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "找到的文件用來補充模型原本的訓練資料，讓模型能用到非公開、特定領域或較新的資訊。",
+      "quote": "檢索到的文件用來補充模型原本的訓練資料，所以模型能用到非公開、特定領域或比較新的資訊",
+      "scope": "Wikipedia 條目的描述",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "研究起點的想法：把模型參數裡的知識和外部文件索引結合起來，處理需要大量知識的任務。",
+      "quote": "論文的想法是把模型參數裡的知識，和模型外部的文件索引結合起來，用在需要大量知識的任務。",
+      "scope": "Lewis 等人 2020 年論文（筆記中標為第一篇 RAG 論文）",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "RAG 這個名稱來自 2020 年 Lewis 等人的論文。",
+      "quote": "「retrieval-augmented generation」這個詞來自 2020 年 Lewis 等人的論文（發表於 NeurIPS 2020）",
+      "scope": "Wikipedia 條目的說法",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "另一種說法是：RAG 只是減少重新訓練的需要，並沒有完全消除。",
+      "quote": "Wikipedia 條目：RAG 是**減少**重新訓練的需要，並沒有完全消除。",
+      "scope": "Wikipedia 條目的說法，與 AWS 的寫法不同",
+      "page": "concepts/rag-overview.md"
+    }
+  ],
+  "3": [
+    {
+      "text": "參數記憶是存在模型參數裡的知識；只靠它的話，很難擴充或修改知識，也說不出答案從哪來。",
+      "quote": "預訓練語言模型（pre-trained language model）把知識存在參數裡，很難擴充或修改知識、說不出答案從哪來",
+      "scope": "Lewis 等人論文指出的問題，論文也提到可能產生幻覺",
+      "page": "concepts/parametric-memory.md"
+    },
+    {
+      "text": "非參數記憶是放在模型外部的文件索引。",
+      "quote": "| 非參數記憶（non-parametric memory） | 放在模型外部的文件索引 |",
+      "scope": "無",
+      "page": "concepts/parametric-memory.md"
+    },
+    {
+      "text": "RAG 論文把兩種記憶結合起來，用在需要大量知識的任務。",
+      "quote": "Lewis 等人在 2020 年的 [RAG](rag-overview.md) 論文提出把兩種記憶結合",
+      "scope": "針對知識密集任務",
+      "page": "concepts/parametric-memory.md"
+    },
+    {
+      "text": "只要換一個新的文件索引，就能更新模型的世界知識，不用重新訓練，稱為熱替換。",
+      "quote": "只要替換非參數記憶，也就是換一個新的文件索引，就能更新模型的世界知識，不用重新訓練。",
+      "scope": "論文的主張；僅指換索引更新知識時，建立模型時檢索器和生成器仍有訓練",
+      "page": "concepts/parametric-memory.md"
+    },
+    {
+      "text": "相較之下，只靠參數記憶的模型要更新知識就得重新訓練。",
+      "quote": "相對地，論文指出純參數模型（BART、T5）要更新知識則需要重新訓練。",
+      "scope": "論文的說法，舉的例子是 BART、T5",
+      "page": "concepts/parametric-memory.md"
+    }
+  ],
+  "4": [
+    {
+      "text": "第一階段「索引」：清理文件、切塊、轉成向量，存進向量資料庫。",
+      "quote": "| 索引 | 清理文件、切塊、轉向量、存進向量資料庫 |",
+      "scope": "只針對基礎版 RAG（Gao 等人綜述）",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "第二階段「檢索」：用同一個嵌入模型把問題轉成向量，取最相似的前 K 個塊。",
+      "quote": "| 檢索 | 用同一個嵌入模型把問題轉向量，取最相似的前 K 個塊（top-K） |",
+      "scope": "只針對基礎版 RAG（Gao 等人綜述）",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "第三階段「生成」：把問題和找到的塊組成提示（模型的輸入內容），交給大型語言模型。",
+      "quote": "| 生成 | 把問題和塊組成提示，交給 LLM |",
+      "scope": "只針對基礎版 RAG（Gao 等人綜述）",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "AWS 分成四步：建立外部資料、檢索相關資訊、擴充提示、更新外部資料。",
+      "quote": "AWS 頁面：建立外部資料 → 檢索相關資訊 → 擴充提示 → 更新外部資料。",
+      "scope": "AWS 頁面的分法",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "Wikipedia 也分四步，但命名不同：索引、檢索、增強、生成。",
+      "quote": "Wikipedia 條目：索引（indexing）→ 檢索（retrieval）→ 增強（augmentation）→ 生成（generation）。",
+      "scope": "Wikipedia 條目的分法",
+      "page": "concepts/rag-pipeline.md"
+    }
+  ],
+  "5": [
+    {
+      "text": "分塊就是把文件切成小段，是改進 RAG 的方法之一。",
+      "quote": "分塊（chunking）是把文件切成小段。它是改進 [RAG](rag-overview.md) 的方法之一。",
+      "scope": "無",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "常見切法有固定長度分塊、遞迴分塊（依段落或句子切並設長度上限），以及語意分塊。",
+      "quote": "**遞迴分塊（recursive chunking）**：依段落或句子切，並設定長度上限。",
+      "scope": "語意分塊在筆記中只有名稱，沒有說明切法",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "小塊的內容比較聚焦，但可能缺少上下文。",
+      "quote": "| 小塊 | 比較聚焦 | 可能缺少上下文 |",
+      "scope": "無",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "大塊能保留上下文，但會混入無關內容、佔掉輸入長度。",
+      "quote": "| 大塊 | 保留上下文 | 會混入無關內容、佔掉輸入長度 |",
+      "scope": "無",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "讓相鄰的塊重疊一點，可以保持內容連續。",
+      "quote": "讓相鄰的塊重疊一點，可以保持內容的連續性。",
+      "scope": "無",
+      "page": "concepts/chunking.md"
+    }
+  ],
+  "6": [
+    {
+      "text": "嵌入模型負責把資料轉成一串數值，也就是向量。",
+      "quote": "**嵌入模型（embedding model）**：負責把資料轉成數值向量。",
+      "scope": "無",
+      "page": "concepts/embeddings.md"
+    },
+    {
+      "text": "向量資料庫負責存放這些向量。",
+      "quote": "**向量資料庫（vector database）**：負責存放這些向量。",
+      "scope": "無",
+      "page": "concepts/embeddings.md"
+    },
+    {
+      "text": "使用者的問題也會轉成向量，拿去和資料庫比對，找出相關內容。",
+      "quote": "使用者的問題也會轉成向量，再跟向量資料庫比對，找出相關內容。",
+      "scope": "AWS 筆記的描述，沒有說明具體算法",
+      "page": "concepts/embeddings.md"
+    },
+    {
+      "text": "文件和它們的向量要定期或即時更新，避免資料過時。",
+      "quote": "文件和它們的向量要定期或即時更新，避免資料過時。",
+      "scope": "AWS 頁面的說法",
+      "page": "concepts/embeddings.md"
+    }
+  ],
+  "7": [
+    {
+      "text": "語意搜尋可以讓 RAG 找到更好的結果，知識量很大時特別有用。",
+      "quote": "語意搜尋（semantic search）可以讓 [RAG](rag-overview.md) 的檢索結果變好，知識量很大時特別有用。",
+      "scope": "AWS 的說法；語意搜尋和 RAG 不是同一件事",
+      "page": "concepts/semantic-search.md"
+    },
+    {
+      "text": "top-K 做法：把問題轉成向量，取最相似的前 K 個塊。",
+      "quote": "基礎版 RAG（Naive RAG）用同一個嵌入模型（embedding model）把問題轉成向量，取最相似的前 K 個塊（top-K）。",
+      "scope": "只針對基礎版 RAG；原筆記沒有使用「語意搜尋」一詞",
+      "page": "concepts/semantic-search.md"
+    },
+    {
+      "text": "檢索可能不夠準（找到不相關的塊），也可能找不齊（漏掉關鍵資訊）。",
+      "quote": "基礎版 RAG 的檢索有精確度（precision）和召回率（recall）不夠的問題。",
+      "scope": "只針對基礎版 RAG",
+      "page": "concepts/semantic-search.md"
+    },
+    {
+      "text": "論文實例：稠密段落檢索器（DPR）把問題和文件編碼成向量，再用 FAISS 做向量搜尋。",
+      "quote": "它把問題和文件編碼成向量，論文用 FAISS 做向量搜尋。",
+      "scope": "2020 年 RAG 論文的做法，作為向量檢索實例；原筆記沒有使用「語意搜尋」一詞",
+      "page": "concepts/semantic-search.md"
+    }
+  ],
+  "8": [
+    {
+      "text": "向量搜尋可能漏掉關鍵字，例如專有名詞。",
+      "quote": "向量搜尋（vector search）可能漏掉關鍵字，例如專有名詞。",
+      "scope": "無",
+      "page": "concepts/hybrid-search.md"
+    },
+    {
+      "text": "混合搜尋是在向量搜尋之外加上傳統全文檢索，再合併兩邊結果。",
+      "quote": "混合搜尋（hybrid search）是在向量搜尋之外，再加上傳統全文檢索（full-text search），然後合併兩邊的結果。",
+      "scope": "Wikipedia 條目的筆記，沒有說明合併方式",
+      "page": "concepts/hybrid-search.md"
+    },
+    {
+      "text": "BM25（比對精確字詞的排序方法）和向量搜尋各取前幾名，再用排名融合合併、去除重複。",
+      "quote": "用排名融合（rank fusion）把兩邊結果合併、去掉重複。",
+      "scope": "Anthropic 文章的做法",
+      "page": "concepts/hybrid-search.md"
+    },
+    {
+      "text": "重新排序：先多取很多塊（前 150 個），用模型替每塊打相關性分數，只留前 20 個給大型語言模型。",
+      "quote": "先檢索很多塊，文中取前 150 個（top 150）。",
+      "scope": "Anthropic 文章的做法與數字",
+      "page": "concepts/reranking.md"
+    },
+    {
+      "text": "重新排序的代價是會多一點延遲。",
+      "quote": "本頁介紹先多取、再用模型打分篩選的做法、延遲代價",
+      "scope": "Anthropic 文章提到的代價",
+      "page": "concepts/reranking.md"
+    }
+  ],
+  "9": [
+    {
+      "text": "切出來的小塊可能少了關鍵資訊。",
+      "quote": "Anthropic 的文章提到，RAG 切出的小塊通常在幾百個詞元（token）以內，單一塊可能少了關鍵資訊。",
+      "scope": "Anthropic 文章的說法",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "例如只寫「公司營收比上一季成長 3%」，看不出是哪家公司、哪一季，很難被正確找到或使用。",
+      "quote": "這句沒有說是哪家公司、哪一季，所以很難被正確找到或使用。",
+      "scope": "Anthropic 文章的例子",
+      "page": "concepts/contextual-retrieval.md"
+    },
+    {
+      "text": "情境式檢索：建索引之前，先在每個塊前面加一小段說明，交代它在文件的哪裡、在講什麼。",
+      "quote": "是在建索引**之前**，先在每個塊前面加一小段說明，交代這塊在整份文件的哪裡、在講什麼。",
+      "scope": "Anthropic 文章的做法；說明為自動產生，通常 50–100 個詞元",
+      "page": "concepts/contextual-retrieval.md"
+    },
+    {
+      "text": "檢索失敗率是指前 20 個檢索結果裡找不到相關內容的比例。",
+      "quote": "這裡的**檢索失敗率**是指前 20 個檢索結果（top-20）裡找不到相關內容的比例。",
+      "scope": "衡量檢索階段，不是模型最後答錯的比例",
+      "page": "concepts/contextual-retrieval.md"
+    },
+    {
+      "text": "失敗率：基準 5.7%，情境式嵌入 3.7%，再加情境式 BM25 為 2.9%，再加重新排序為 1.9%。",
+      "quote": "| 情境式嵌入＋情境式 BM25 | 2.9% | 降低 49% |",
+      "scope": "Anthropic 文章的數字，top-20 檢索失敗率；降幅是相對基準的比例且不能相加；筆記沒有記錄資料集與測試條件",
+      "page": "concepts/contextual-retrieval.md"
+    }
+  ],
+  "10": [
+    {
+      "text": "RAG 和微調要看情境選擇，也可以一起使用。",
+      "quote": "[RAG](rag-overview.md) 和微調（fine-tuning）要依情境取捨；兩者不是互斥，可以一起用。",
+      "scope": "Gao 等人綜述",
+      "page": "concepts/rag-vs-fine-tuning.md"
+    },
+    {
+      "text": "知識更新：RAG 可以即時更新；微調比較靜態，更新知識要重新訓練。",
+      "quote": "| 知識更新 | 可以即時更新知識 | 比較靜態，更新知識要重新訓練 |",
+      "scope": "是 RAG 和微調相比",
+      "page": "concepts/rag-vs-fine-tuning.md"
+    },
+    {
+      "text": "可解釋性：RAG 比較可解釋，能看到用了哪些資料。",
+      "quote": "| 可解釋性 | 比較可解釋，能看到用了哪些資料 | 筆記沒有說明 |",
+      "scope": "是和微調相比；微調這欄筆記沒有說明",
+      "page": "concepts/rag-vs-fine-tuning.md"
+    },
+    {
+      "text": "延遲：RAG 的延遲比較高，在意回應速度時要考慮。",
+      "quote": "**在意回應延遲**：要考慮 RAG 延遲比較高的缺點。",
+      "scope": "是和微調相比",
+      "page": "concepts/rag-vs-fine-tuning.md"
+    },
+    {
+      "text": "微調能深度改變模型的行為和風格，但需要大量算力和資料。",
+      "quote": "**想深度改變模型的行為和風格**：這是微調能做到的事，代價是需要大量算力和資料。",
+      "scope": "是和 RAG 相比；RAG 這兩欄筆記沒有說明",
+      "page": "concepts/rag-vs-fine-tuning.md"
+    }
+  ],
+  "11": [
+    {
+      "text": "RAG 不能完全防止幻覺，模型仍可能在來源周圍編造內容。",
+      "quote": "**不能完全防止幻覺（hallucination）**：LLM 還是可能在來源周圍編造內容。",
+      "scope": "Wikipedia 條目列出的限制",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "模型不一定知道自己資訊不足，該說「不知道」時可能還是回答。",
+      "quote": "**不一定知道自己資訊不足**：LLM 可能在該說「不知道」時還是回答。",
+      "scope": "Wikipedia 條目列出的限制",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "找到的內容也可能出問題：來源正確卻誤導、斷章取義，或新舊資訊混在一起。",
+      "quote": "可能檢索到正確但有誤導性的來源、斷章取義，或混合新舊資訊",
+      "scope": "Wikipedia 條目列出的限制",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "知識庫小於 20 萬詞元（約 500 頁）時，可以直接整個放進提示，不用 RAG。",
+      "quote": "知識庫小於 20 萬個詞元（token），約 500 頁時，可以直接把整個知識庫放進提示（prompt）",
+      "scope": "是 Anthropic 2024 年文章的建議，不是通則",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "基礎版 RAG 的檢索常見問題：可能找到不相關的塊，或漏掉關鍵資訊。",
+      "quote": "| 檢索 | 精確度（precision）和召回率（recall）不夠，會找到不相關的塊，或漏掉關鍵資訊 |",
+      "scope": "只針對基礎版 RAG",
+      "page": "concepts/rag-paradigms.md"
+    }
+  ],
+  "12": [
+    {
+      "text": "RAG 的用途：用檢索到的文件補充模型的訓練資料，讓它能用到非公開、特定領域或較新的資訊。",
+      "quote": "檢索到的文件用來補充模型原本的訓練資料，所以模型能用到非公開、特定領域或比較新的資訊",
+      "scope": "Wikipedia 條目的描述",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "檢索階段用同一個嵌入模型把問題轉成向量，取最相似的前 K 個塊。",
+      "quote": "| 檢索 | 用同一個嵌入模型把問題轉向量，取最相似的前 K 個塊（top-K） |",
+      "scope": "只針對基礎版 RAG",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "小塊比較聚焦，但可能缺少上下文。",
+      "quote": "| 小塊 | 比較聚焦 | 可能缺少上下文 |",
+      "scope": "是和大塊相比",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "相鄰的塊重疊一點，可以保持內容連續。",
+      "quote": "讓相鄰的塊重疊一點，可以保持內容的連續性。",
+      "scope": "無",
+      "page": "concepts/chunking.md"
+    },
+    {
+      "text": "語意搜尋能改善 RAG 的檢索結果，知識量很大時特別有用。",
+      "quote": "語意搜尋（semantic search）可以讓 [RAG](rag-overview.md) 的檢索結果變好，知識量很大時特別有用。",
+      "scope": "AWS 的說法",
+      "page": "concepts/semantic-search.md"
+    }
+  ],
+  "13": [
+    {
+      "text": "為什麼需要 RAG：模型有幻覺、知識過時、推理不透明等問題。",
+      "quote": "Gao 等人 2023 年的綜述則點出三個問題：幻覺（hallucination）、知識過時、推理不透明",
+      "scope": "Gao 等人 2023 年綜述的整理",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "RAG 是什麼：模型回答前先參考權威的外部知識庫，不用重新訓練模型。",
+      "quote": "在回答之前，先去參考一個權威的外部知識庫，藉此接入特定領域或公司內部的知識，而且**不用重新訓練模型**。",
+      "scope": "AWS 頁面的定義；Wikipedia 說是減少而非完全消除重新訓練",
+      "page": "concepts/rag-overview.md"
+    },
+    {
+      "text": "怎麼運作：基礎版分成索引、檢索、生成三階段。",
+      "quote": "Gao 等人的綜述：基礎版 RAG（Naive RAG）分成索引 → 檢索 → 生成三階段",
+      "scope": "只針對基礎版 RAG；其他來源的步驟劃分不同",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "進階做法：檢索前改善索引、改寫問題，檢索後做重新排序等處理。",
+      "quote": "在檢索前（pre-retrieval）改善索引、改寫問題，在檢索後（post-retrieval）做重新排序",
+      "scope": "進階版 RAG（Advanced RAG）",
+      "page": "concepts/rag-pipeline.md"
+    },
+    {
+      "text": "限制：RAG 不能完全防止模型編造內容。",
+      "quote": "**不能完全防止幻覺（hallucination）**：LLM 還是可能在來源周圍編造內容。",
+      "scope": "Wikipedia 條目列出的限制",
+      "page": "concepts/rag-overview.md"
+    }
+  ]
+}

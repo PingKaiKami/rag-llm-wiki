@@ -1,0 +1,7 @@
+[discuss] S01 01_aws_what_is_rag.md
+[discuss] S02 02_wikipedia_rag.md
+[discuss] S03 03_lewis2020_rag_paper.md
+[discuss] S04 04_gao2023_rag_survey.md
+[discuss] S05 05_anthropic_contextual_retrieval.md
+[discuss] S06 06_karpathy_llm_wiki.md
+討論稿寫好了，請看 discussions/，把意見寫進 discussions/notes.md 再跑 generate

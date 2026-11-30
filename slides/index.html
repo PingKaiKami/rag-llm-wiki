@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 是什麼？｜教學簡報</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+       background: #f3f1ea; color: #2b2b2b; }
+.deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+.slide { position: absolute; inset: 0; padding: 6vh 9vw 12vh; display: none; flex-direction: column; }
+.slide.on { display: flex; }
+.slide h2 { font-size: clamp(26px, 4vw, 44px); margin: 0 0 3vh; color: #1d4e89;
+            border-left: 10px solid #f2a541; padding-left: 16px; }
+.slide ul { font-size: clamp(18px, 2.3vw, 28px); line-height: 1.7; margin: 0; padding-left: 1.2em; }
+.slide li { margin-bottom: .4em; }
+.cover { justify-content: center; align-items: flex-start; background: #1d4e89; color: #fff; }
+.cover h2 { color: #fff; border-color: #f2a541; font-size: clamp(34px, 6vw, 68px); }
+.cover ul { list-style: none; padding: 0; opacity: .9; }
+.example { margin-top: 3vh; background: #fff8e6; border: 2px dashed #f2a541; border-radius: 12px;
+           padding: 14px 20px; font-size: clamp(16px, 2vw, 24px); }
+.example b { color: #b26b00; }
+table { border-collapse: collapse; font-size: clamp(15px, 1.8vw, 22px); margin-top: 2vh; background: #fff; }
+td, th { border: 1px solid #c9c4b5; padding: 8px 14px; text-align: left; }
+th { background: #dfe9f5; }
+.quiz { margin-bottom: 2.5vh; font-size: clamp(17px, 2vw, 24px); }
+.quiz p { margin: 0 0 .5em; font-weight: bold; }
+.quiz button { font: inherit; font-size: .9em; margin: 0 8px 6px 0; padding: 6px 14px; border-radius: 8px;
+               border: 2px solid #1d4e89; background: #fff; cursor: pointer; }
+.quiz button.right { background: #c9f2c7; border-color: #2e8b57; }
+.quiz button.wrong { background: #f8cccc; border-color: #c0392b; }
+.quiz .why { display: none; color: #555; font-size: .9em; }
+.src { position: absolute; left: 9vw; bottom: 5vh; font-size: 14px; color: #777; }
+.src a { color: #1d4e89; }
+.note { display: none; position: absolute; right: 2vw; top: 2vh; width: 30vw; background: #333; color: #eee;
+        padding: 12px; border-radius: 8px; font-size: 14px; }
+body.shownote .note { display: block; }
+.bar { position: fixed; left: 0; bottom: 0; height: 6px; background: #f2a541; transition: width .3s; }
+.nav { position: fixed; right: 2vw; bottom: 2.5vh; font-size: 14px; color: #666; }
+.nav button { font-size: 18px; padding: 4px 12px; margin-left: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide cover">
+<h2>RAG 是什麼？</h2>
+<ul><li>本次主題：RAG（檢索增強生成，Retrieval-Augmented Generation）入門</li></ul>
+<div class="note">🎤 講者備註：開場先說今天要入門 RAG，中文叫「檢索增強生成」。接著從「為什麼需要它」講起。</div>
+</section>
+<section class="slide ">
+<h2>為什麼需要 RAG？</h2>
+<ul><li>AWS：大型語言模型（LLM）可能答錯、過時、籠統、引用非權威來源、混淆術語</li><li>AWS：訓練資料不會自己更新，所以模型的知識有截止日期</li><li>AWS 比喻：像過度熱心的新員工，不懂近況卻題題自信回答，傷害信任</li><li>Gao 等人 2023 年綜述：幻覺（hallucination，編造內容）、知識過時、推理不透明</li><li>AWS 說先參考外部資料的好處（筆記無數據）：省成本、資訊較新、更可信、開發者更好掌控</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/sources/01_aws_what_is_rag.md" target="_blank">sources/01_aws_what_is_rag.md</a></div>
+<div class="note">🎤 講者備註：先講問題，再講好處。四個好處的完整說法是：成本效益、資訊較新、提升信任、開發者有更多控制權。提醒聽眾這是 AWS 頁面的說法，筆記沒有附數據。</div>
+</section>
+<section class="slide ">
+<h2>RAG 是什麼：回答前先參考外部資料</h2>
+<ul><li>AWS：讓 LLM 回答前先查權威外部知識庫，用到領域或公司知識，不用重新訓練</li><li>Wikipedia 說法不同：RAG 是「減少」重新訓練的需要，沒有完全消除</li><li>Wikipedia：找到的文件補充訓練資料，讓模型用到非公開、特定領域或較新資訊</li><li>Lewis 等人 2020 年論文（筆記標為首篇）：結合參數知識與外部文件索引，處理知識密集任務</li><li>Wikipedia：RAG 這個名稱來自 Lewis 等人 2020 年的論文</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a></div>
+<div class="note">🎤 講者備註：⚠️ 不同來源的說法：AWS 寫「不用重新訓練模型」，Wikipedia 寫「減少」重新訓練的需要，兩邊都要講。研究起點是把模型參數裡的知識和外部文件索引結合起來。</div>
+</section>
+<section class="slide ">
+<h2>參數記憶與非參數記憶</h2>
+<ul><li>非參數記憶（non-parametric memory）：放在模型外部的文件索引</li><li>Lewis 等人 2020 年論文把兩種記憶結合，用在知識密集任務</li><li>論文主張：換新索引就能更新世界知識、不用重新訓練，稱為熱替換</li><li>熱替換僅指換索引更新知識；建立模型時，檢索器和生成器仍有訓練</li></ul>
+<table><tr><th>比較項目</th><th>參數記憶</th><th>非參數記憶</th></tr><tr><td>知識放在哪</td><td>模型參數裡</td><td>模型外部的文件索引</td></tr><tr><td>更新知識（論文說法）</td><td>純參數模型（如 BART、T5）需重新訓練</td><td>換索引即可，不用重新訓練</td></tr><tr><td>只靠參數記憶的問題（論文指出）</td><td>難擴充或修改、說不出答案來源，也可能產生幻覺</td><td>（本欄不適用）</td></tr></table>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/parametric-memory.md" target="_blank">concepts/parametric-memory.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a></div>
+<div class="note">🎤 講者備註：先分清楚「知識放在哪」。講熱替換時一定要說這是論文的主張，而且只指更新知識這件事，不代表整個模型從來不需要訓練。</div>
+</section>
+<section class="slide ">
+<h2>RAG 運作流程</h2>
+<ul><li>基礎版（Naive RAG）①索引：清理、切塊、轉向量，存進向量資料庫（vector database）</li><li>②檢索：用同一個嵌入模型（embedding model）把問題轉向量，取最像的前 K 塊（top-K）</li><li>③生成：把問題和找到的塊組成提示（prompt，模型的輸入），交給 LLM</li><li>AWS 分四步：建立外部資料→檢索相關資訊→擴充提示→更新外部資料</li><li>Wikipedia 也分四步，但劃分和命名不同：索引→檢索→增強→生成</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-pipeline.md" target="_blank">concepts/rag-pipeline.md</a></div>
+<div class="note">🎤 講者備註：前三點是 Gao 等人綜述對基礎版 RAG 的分法。⚠️ 不同來源的說法：AWS 和 Wikipedia 的步驟劃分不完全相同。</div>
+</section>
+<section class="slide ">
+<h2>分塊：把文件切成小段</h2>
+<ul><li>分塊（chunking）：把文件切成小段，是改進 RAG 的方法之一</li><li>常見切法：固定長度、遞迴分塊（依段落或句子切、設長度上限）、語意分塊</li><li>小塊：內容比較聚焦，但可能缺少上下文</li><li>大塊：能保留上下文，但會混入無關內容、佔掉輸入長度</li><li>讓相鄰的塊重疊一點，可以保持內容連續</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/chunking.md" target="_blank">concepts/chunking.md</a></div>
+<div class="note">🎤 講者備註：重點是大小的取捨。遞迴分塊的英文是 recursive chunking。語意分塊在筆記裡只有名稱，沒有說明切法，被問到就照實說。</div>
+</section>
+<section class="slide ">
+<h2>嵌入與向量資料庫</h2>
+<ul><li>嵌入模型（embedding model）：把資料轉成一串數值，也就是向量（vector）</li><li>向量資料庫（vector database）：負責存放這些向量</li><li>AWS 筆記：問題也轉成向量，跟資料庫比對找相關內容（未說明算法）</li><li>AWS：文件和向量要定期或即時更新，避免資料過時</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/embeddings.md" target="_blank">concepts/embeddings.md</a></div>
+<div class="note">🎤 講者備註：順序是：資料轉向量、存起來、問題也轉向量再比對。具體怎麼算相似度，這份 AWS 筆記沒有說明。</div>
+</section>
+<section class="slide ">
+<h2>語意搜尋與 top-K 向量檢索</h2>
+<ul><li>AWS：語意搜尋（semantic search）能改善 RAG 檢索結果，知識量大時特別有用</li><li>語意搜尋和 RAG 不是同一件事</li><li>基礎版 RAG 的 top-K：問題轉向量，取最相似的前 K 個塊</li><li>上面的 top-K 做法，原筆記沒有稱它為「語意搜尋」</li><li>基礎版 RAG 檢索的精確度（precision）、召回率（recall）可能不足：找錯或漏找</li></ul>
+<div class="example"><b>🌰 例子：</b>論文實例（RAG 論文的向量檢索做法）：稠密段落檢索器（Dense Passage Retriever, DPR）把問題和文件編碼成向量，再用 FAISS 做向量搜尋。原筆記沒有用「語意搜尋」一詞。</div>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/semantic-search.md" target="_blank">concepts/semantic-search.md</a></div>
+<div class="note">🎤 講者備註：分清楚三件事：AWS 講的語意搜尋、基礎版 RAG 的 top-K、論文的 DPR 實例。後兩者在原筆記裡都沒有用「語意搜尋」這個詞。</div>
+</section>
+<section class="slide ">
+<h2>進階：混合搜尋與重新排序</h2>
+<ul><li>向量搜尋（vector search）可能漏掉關鍵字，例如專有名詞</li><li>混合搜尋（hybrid search）：向量搜尋加全文檢索再合併（Wikipedia 筆記未說合併法）</li><li>Anthropic：BM25（比對精確字詞）和向量搜尋各取前幾名，用排名融合合併、去重</li><li>重新排序（reranking，Anthropic 做法）：先取前 150 塊，模型打分，留前 20 個給 LLM</li><li>Anthropic 提到的代價：重新排序會多一點延遲</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/hybrid-search.md" target="_blank">concepts/hybrid-search.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/reranking.md" target="_blank">concepts/reranking.md</a></div>
+<div class="note">🎤 講者備註：BM25 是比對精確字詞的排序方法；排名融合的英文是 rank fusion。150 和 20 是 Anthropic 文章的數字，不是通用規定。</div>
+</section>
+<section class="slide ">
+<h2>進階：情境式檢索</h2>
+<ul><li>Anthropic：小塊可能缺資訊，如「公司營收比上一季成長 3%」沒說哪家、哪季</li><li>情境式檢索（Contextual Retrieval）：建索引前，在塊前加位置與內容說明</li><li>說明自動產生，通常50–100詞元（token）；失敗率指前20筆找不到相關內容的比例</li><li>top-20失敗率：基準5.7%→情境式嵌入3.7%→加情境式BM25 2.9%→再重排1.9%</li><li>這是檢索失敗率，非答錯率；降幅相對基準、不能相加；筆記未記資料集與測試條件</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/contextual-retrieval.md" target="_blank">concepts/contextual-retrieval.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/chunking.md" target="_blank">concepts/chunking.md</a></div>
+<div class="note">🎤 講者備註：先用營收例子說明問題：缺了公司和季度，很難被正確找到或使用。數字都來自 Anthropic 文章，衡量的是檢索階段。</div>
+</section>
+<section class="slide ">
+<h2>RAG 與微調的比較</h2>
+<ul><li>Gao 等人綜述：RAG 和微調（fine-tuning）看情境選擇，也可以一起用</li><li>和微調相比：RAG 可即時更新知識、較可解釋，但延遲較高</li><li>微調能深度改變模型行為和風格，但需大量算力和資料</li></ul>
+<table><tr><th>比較項目</th><th>RAG</th><th>微調</th></tr><tr><td>知識更新</td><td>可以即時更新</td><td>較靜態，更新知識要重新訓練</td></tr><tr><td>可解釋性</td><td>較可解釋，能看到用了哪些資料</td><td>筆記沒有說明</td></tr><tr><td>延遲</td><td>比微調高</td><td>筆記沒有說明</td></tr><tr><td>資源需求</td><td>筆記沒有說明</td><td>需要大量算力和資料</td></tr><tr><td>模型行為</td><td>筆記沒有說明</td><td>能深度改變行為和風格</td></tr></table>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-vs-fine-tuning.md" target="_blank">concepts/rag-vs-fine-tuning.md</a></div>
+<div class="note">🎤 講者備註：知識更新、可解釋性、延遲是和另一方相對來說；資源需求和模型行為這兩列，筆記只描述微調。筆記沒有說明的格子就照實講。結尾強調兩者不是互斥。</div>
+</section>
+<section class="slide ">
+<h2>RAG 的限制與基礎版的問題</h2>
+<ul><li>Wikipedia：RAG 不能完全防止幻覺，模型仍可能在來源周圍編造內容</li><li>Wikipedia：模型不一定知道資訊不足，該說「不知道」時可能還是回答</li><li>Wikipedia：來源可能正確卻誤導，也可能斷章取義、新舊資訊混在一起</li><li>Anthropic 2024 年建議（非通則）：知識庫小於20萬詞元（約500頁）可全放進提示、不用RAG</li><li>基礎版 RAG 的檢索問題：找到不相關的塊，或漏掉關鍵資訊</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-paradigms.md" target="_blank">concepts/rag-paradigms.md</a></div>
+<div class="note">🎤 講者備註：提醒大家用了 RAG 不代表答案一定正確。講 20 萬詞元時，要說明這是 Anthropic 2024 年文章的建議。</div>
+</section>
+<section class="slide ">
+<h2>小測驗：RAG 運作流程、分塊與檢索</h2>
+<div class="quiz"><p>Q：依 Wikipedia 條目的描述，RAG 檢索到的文件有什麼用途？</p><button data-ok="0">完全取代模型原本的訓練資料</button><button data-ok="1">補充訓練資料，讓模型用到非公開、特定領域或較新的資訊</button><button data-ok="0">保證模型不會再產生幻覺</button><div class="why">💡 檢索到的文件是用來補充訓練資料。Wikipedia 條目也指出 RAG 不能完全防止幻覺。</div></div>
+<div class="quiz"><p>Q：基礎版 RAG 的檢索階段怎麼找資料？</p><button data-ok="1">用同一個嵌入模型把問題轉成向量，取最相似的前 K 個塊</button><button data-ok="0">重新訓練模型，讓它記住問題的答案</button><button data-ok="0">把問題直接交給 LLM，不做比對</button><div class="why">💡 這是基礎版 RAG 的 top-K 做法。</div></div>
+<div class="quiz"><p>Q：關於分塊，下列哪個說法正確？</p><button data-ok="0">小塊一定比大塊保留更多上下文</button><button data-ok="0">大塊不會混入無關內容</button><button data-ok="1">小塊比較聚焦但可能缺上下文；相鄰塊重疊可保持內容連續</button><div class="why">💡 和大塊相比，小塊比較聚焦但可能缺少上下文；大塊能保留上下文，但會混入無關內容。</div></div>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-pipeline.md" target="_blank">concepts/rag-pipeline.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/chunking.md" target="_blank">concepts/chunking.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/semantic-search.md" target="_blank">concepts/semantic-search.md</a></div>
+<div class="note">🎤 講者備註：每題先讓聽眾想一下再公布答案。可以順便補充：AWS 認為語意搜尋能改善 RAG 的檢索結果，知識量很大時特別有用。</div>
+</section>
+<section class="slide ">
+<h2>總結：RAG 是什麼與怎麼運作</h2>
+<ul><li>為什麼需要：Gao 等人 2023 年綜述點出幻覺、知識過時、推理不透明</li><li>定義：回答前先查權威外部知識庫；AWS 說不用重訓，Wikipedia 說是減少需要</li><li>基礎版運作：索引→檢索→生成（其他來源的步驟劃分不同）</li><li>進階版（Advanced RAG）：檢索前改善索引、改寫問題；檢索後重新排序等</li><li>限制（Wikipedia）：不能完全防止模型編造內容</li></ul>
+<div class="src">📚 Wiki 來源：<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-overview.md" target="_blank">concepts/rag-overview.md</a>、<a href="https://github.com/PingKaiKami/rag-llm-wiki/blob/main/wiki/concepts/rag-pipeline.md" target="_blank">concepts/rag-pipeline.md</a></div>
+<div class="note">🎤 講者備註：照「為什麼、是什麼、怎麼做、怎麼改進、有何限制」的順序快速回顧，最後開放提問。</div>
+</section>
+</div>
+<div class="bar"></div>
+<div class="nav">← → 換頁　N 講者備註　<span id="num"></span>
+<button onclick="show(cur-1)">‹</button><button onclick="show(cur+1)">›</button></div>
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0;
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  document.getElementById('num').textContent = (cur + 1) + ' / ' + slides.length;
+  document.querySelector('.bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+  location.hash = cur + 1;
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(cur + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownote');
+});
+// 測驗：點選項就顯示對錯和解釋
+document.querySelectorAll('.quiz button').forEach(b => b.onclick = () => {
+  const q = b.parentElement;
+  b.classList.add(b.dataset.ok === '1' ? 'right' : 'wrong');
+  q.querySelector('[data-ok="1"]').classList.add('right');
+  q.querySelector('.why').style.display = 'block';
+});
+show(parseInt(location.hash.slice(1) || '1') - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+[
+  {
+    "title": "RAG 是什麼？",
+    "kind": "cover",
+    "goal": "知道本次主題是 RAG（檢索增強生成，Retrieval-Augmented Generation）入門",
+    "pages": []
+  },
+  {
+    "title": "為什麼需要 RAG？",
+    "kind": "content",
+    "goal": "了解大型語言模型有哪些已知問題，以及 RAG 讓模型回答前先參考外部資料有什麼好處",
+    "pages": [
+      "concepts/rag-overview.md",
+      "sources/01_aws_what_is_rag.md"
+    ]
+  },
+  {
+    "title": "RAG 是什麼：回答前先參考外部資料",
+    "kind": "content",
+    "goal": "能用自己的話說出 RAG 的定義、研究起點與名稱由來",
+    "pages": [
+      "concepts/rag-overview.md"
+    ]
+  },
+  {
+    "title": "參數記憶與非參數記憶",
+    "kind": "compare",
+    "goal": "分辨存在模型參數裡的知識與外部文件索引，理解 RAG 論文如何結合兩者，以及換索引更新知識的主張",
+    "pages": [
+      "concepts/parametric-memory.md"
+    ]
+  },
+  {
+    "title": "RAG 運作流程",
+    "kind": "content",
+    "goal": "掌握基礎版 RAG 的三階段，並知道不同來源對流程步驟的劃分不完全相同",
+    "pages": [
+      "concepts/rag-pipeline.md"
+    ]
+  },
+  {
+    "title": "分塊：把文件切成小段",
+    "kind": "content",
+    "goal": "知道什麼是分塊、常見切法、大小取捨與重疊",
+    "pages": [
+      "concepts/chunking.md"
+    ]
+  },
+  {
+    "title": "嵌入與向量資料庫",
+    "kind": "content",
+    "goal": "理解嵌入模型把資料轉成數值向量，並由向量資料庫存放",
+    "pages": [
+      "concepts/embeddings.md"
+    ]
+  },
+  {
+    "title": "語意搜尋與 top-K 向量檢索",
+    "kind": "example",
+    "goal": "理解語意搜尋如何改善檢索結果、top-K 做法與可能的檢索問題，並透過論文實例認識實際應用",
+    "pages": [
+      "concepts/semantic-search.md"
+    ]
+  },
+  {
+    "title": "進階：混合搜尋與重新排序",
+    "kind": "content",
+    "goal": "知道如何結合 BM25 與向量搜尋，以及先多取、再打分篩選的做法與延遲代價",
+    "pages": [
+      "concepts/hybrid-search.md",
+      "concepts/reranking.md"
+    ]
+  },
+  {
+    "title": "進階：情境式檢索",
+    "kind": "content",
+    "goal": "理解切塊後丟失上下文的問題，以及替每個塊加上說明的做法與檢索失敗率比較",
+    "pages": [
+      "concepts/contextual-retrieval.md",
+      "concepts/chunking.md"
+    ]
+  },
+  {
+    "title": "RAG 與微調的比較",
+    "kind": "compare",
+    "goal": "比較兩者在知識更新、可解釋性、延遲、資源需求與模型行為上的差異，知道兩者可以一起用",
+    "pages": [
+      "concepts/rag-vs-fine-tuning.md"
+    ]
+  },
+  {
+    "title": "RAG 的限制與基礎版的問題",
+    "kind": "content",
+    "goal": "知道 RAG 有哪些限制、適用情況，以及基礎版 RAG 常見的問題",
+    "pages": [
+      "concepts/rag-overview.md",
+      "concepts/rag-paradigms.md"
+    ]
+  },
+  {
+    "title": "小測驗：RAG 運作流程、分塊與檢索",
+    "kind": "quiz",
+    "goal": "檢查自己是否理解 RAG 的用途、流程、分塊與檢索方法",
+    "pages": [
+      "concepts/rag-overview.md",
+      "concepts/rag-pipeline.md",
+      "concepts/chunking.md",
+      "concepts/semantic-search.md"
+    ]
+  },
+  {
+    "title": "總結：RAG 是什麼與怎麼運作",
+    "kind": "summary",
+    "goal": "回顧為什麼需要 RAG、定義、運作流程、進階做法與限制",
+    "pages": [
+      "concepts/rag-overview.md",
+      "concepts/rag-pipeline.md"
+    ]
+  }
+]

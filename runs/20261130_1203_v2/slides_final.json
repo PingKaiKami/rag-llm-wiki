@@ -1,0 +1,330 @@
+[
+  {
+    "title": "RAG 是什麼？",
+    "kind": "cover",
+    "bullets": [
+      "認識檢索增強生成（Retrieval-Augmented Generation, RAG）"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [],
+    "note": "開場說明這份簡報要介紹 RAG。順序是：為什麼需要、它是什麼、怎麼運作、進階做法與限制。"
+  },
+  {
+    "title": "為什麼需要 RAG？",
+    "kind": "content",
+    "bullets": [
+      "AWS 整理：大型語言模型（Large Language Model, LLM）可能答錯、過時或籠統",
+      "AWS 也提到：LLM 可能引用非權威來源，或混淆術語",
+      "AWS 指出：訓練資料不會自己更新，所以知識有截止日期",
+      "AWS 比喻：像過度熱心的新員工，不懂近況卻自信回答，傷害信任",
+      "AWS 說 RAG 省成本、資訊較新、增信任、開發者更好控制（筆記無數據）"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-overview.md",
+      "sources/01_aws_what_is_rag.md"
+    ],
+    "note": "先講問題，再講好處。提醒聽眾：這些是 AWS 頁面整理的說法，四個好處在筆記裡沒有附數據。"
+  },
+  {
+    "title": "RAG 是什麼：回答前先參考外部資料",
+    "kind": "content",
+    "bullets": [
+      "AWS 定義：RAG 讓 LLM 回答前，先參考權威的外部知識庫",
+      "Wikipedia：用檢索到的文件補充模型，取得非公開、特定領域或較新資訊",
+      "名稱依 Wikipedia 記載，來自 2020 年 Lewis 等人論文（NeurIPS 2020）",
+      "該論文（筆記標為首篇）：參數內知識難改、難溯源，故結合外部文件索引",
+      "⚠️ 重新訓練：AWS 說不用，Wikipedia 說只是減少需要"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-overview.md"
+    ],
+    "note": "補充論文脈絡：它指出預訓練語言模型（pre-trained language model）把知識存在參數裡，很難擴充或修改，也說不出答案從哪來，還可能產生幻覺。結合外部索引的想法，是用在需要大量知識的任務。最後一點是不同來源的說法，兩邊都要講。"
+  },
+  {
+    "title": "RAG 與微調的比較",
+    "kind": "compare",
+    "bullets": [
+      "Gao 等人綜述：RAG 與微調（Fine-tuning）看情境選，也能一起用",
+      "和微調相比，RAG 看得到用了哪些資料，較可解釋，但延遲較高",
+      "微調能深度改變模型行為和風格，代價是大量算力和資料",
+      "綜述引用的研究：無監督微調很難讓 LLM 學到新事實",
+      "同一研究比較中，RAG 在舊知識和新知識上都勝過無監督微調"
+    ],
+    "example": "",
+    "table": [
+      [
+        "比較項目",
+        "RAG",
+        "微調"
+      ],
+      [
+        "知識更新",
+        "可以即時更新",
+        "較靜態，更新要重新訓練"
+      ],
+      [
+        "可解釋性",
+        "較可解釋，看得到用了哪些資料",
+        "筆記沒有說明"
+      ],
+      [
+        "延遲",
+        "比較高",
+        "筆記沒有說明"
+      ],
+      [
+        "資源需求",
+        "筆記沒有說明",
+        "深度改變行為和風格時，需大量算力和資料"
+      ]
+    ],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-vs-fine-tuning.md"
+    ],
+    "note": "強調兩者不是二選一。研究結果只限無監督微調，不能說成所有微調方式都這樣。表格寫「筆記沒有說明」的地方不要自行推測。"
+  },
+  {
+    "title": "RAG 運作流程",
+    "kind": "content",
+    "bullets": [
+      "Gao 等人綜述：基礎版 RAG（Naive RAG）分索引、檢索、生成",
+      "基礎版索引：清理文件、切塊、轉成向量，存進向量資料庫",
+      "基礎版：同一嵌入模型轉問題，取前 K 個相似塊，組提示給 LLM 生成",
+      "AWS 分四步：建立外部資料、檢索、擴充提示、更新外部資料",
+      "Wikipedia 分索引、檢索、增強、生成；各來源劃分與命名不同"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-pipeline.md"
+    ],
+    "note": "先用基礎版三階段建立概念，再說明其他分法。Gao 等人的分法把「問題和文件塊組成提示」放在生成階段。"
+  },
+  {
+    "title": "分塊：把文件切成小段",
+    "kind": "content",
+    "bullets": [
+      "分塊（Chunking）常見切法之一：固定長度分塊，依固定長度切",
+      "另一種：遞迴分塊（recursive chunking），依段落或句子切並限長度",
+      "還有語意分塊（semantic chunking），但筆記沒有說明切法",
+      "小塊比大塊聚焦，但可能缺少上下文；大塊較能保留上下文",
+      "大塊會混入無關內容、佔輸入長度；相鄰塊稍微重疊可保持連續"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/chunking.md"
+    ],
+    "note": "重點是大小取捨：小塊和大塊各有好壞。切法這裡只介紹常見的幾種，語意分塊只提名稱。"
+  },
+  {
+    "title": "嵌入與向量資料庫",
+    "kind": "content",
+    "bullets": [
+      "嵌入（Embedding）模型：負責把資料轉成數值向量",
+      "向量資料庫（vector database）：負責存放這些向量",
+      "RAG 流程中，嵌入模型轉向量；LLM 則接收加入檢索資料的輸入",
+      "Wikipedia：文字、半結構化或結構化資料（如知識圖譜）都可建索引",
+      "AWS：問題也轉成向量去比對，找相關內容（該來源未說明算法）"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/embeddings.md"
+    ],
+    "note": "提醒嵌入模型和 LLM 角色不同。文字部分指的是非結構化文字；知識圖譜英文是 knowledge graph。"
+  },
+  {
+    "title": "語意搜尋與 top-K 檢索",
+    "kind": "content",
+    "bullets": [
+      "AWS：語意搜尋（Semantic Search）可改善 RAG 檢索，知識量大時尤其有用",
+      "AWS：知識密集任務上，傳統關鍵字搜尋能得到的結果有限",
+      "AWS：語意搜尋工具幫忙備知識庫、按相關性排段落，提升給 LLM 的品質",
+      "基礎版 RAG 用同一嵌入模型轉問題，取最相似前 K 個塊（top-K）",
+      "基礎版檢索：精確度不足會找到不相關塊，召回率不足會漏關鍵資訊"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/semantic-search.md"
+    ],
+    "note": "語意搜尋和 RAG 不是同一件事，但可以搭配使用。top-K 的 S04 筆記沒有用「語意搜尋」一詞，是本 wiki 歸類在這裡。精確度英文是 precision，召回率是 recall。"
+  },
+  {
+    "title": "進階：RAG 的三種範式",
+    "kind": "compare",
+    "bullets": [
+      "Gao 等人綜述分三種範式：基礎版、進階版、模組化",
+      "進階版檢索前改善索引：滑動視窗、細粒度切分、加元資料（metadata）",
+      "進階版檢索前也可改寫問題：查詢改寫與查詢擴展",
+      "進階版檢索後：重新排序，也可壓縮、篩選上下文，避免塞太多",
+      "模組化 RAG（Modular RAG）：拆成可替換模組，如搜尋、記憶、路由"
+    ],
+    "example": "",
+    "table": [
+      [
+        "範式",
+        "重點"
+      ],
+      [
+        "基礎版（Naive RAG）",
+        "索引、檢索、生成的最基本流程"
+      ],
+      [
+        "進階版（Advanced RAG）",
+        "加上檢索前與檢索後的優化"
+      ],
+      [
+        "模組化（Modular RAG）",
+        "流程拆成可替換模組，例如搜尋、記憶、路由"
+      ]
+    ],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-paradigms.md"
+    ],
+    "note": "分類來自 Gao 等人的綜述。術語英文：滑動視窗 sliding window、查詢改寫 query rewriting、查詢擴展 query expansion、上下文 context。"
+  },
+  {
+    "title": "混合搜尋與重新排序",
+    "kind": "content",
+    "bullets": [
+      "向量搜尋（vector search）可能漏掉關鍵字，例如專有名詞",
+      "混合搜尋（Hybrid Search）：向量加全文檢索再合併（S02 未說合併方式）",
+      "Anthropic：BM25 與向量各取前幾名，用排名融合合併去重（未說算法）",
+      "Anthropic 重新排序（Reranking）：先取 top 150，模型逐塊打相關分數",
+      "Anthropic 做法最後只留 top 20 給 LLM，代價是多一點延遲"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/hybrid-search.md",
+      "concepts/reranking.md",
+      "sources/05_anthropic_contextual_retrieval.md"
+    ],
+    "note": "分清楚兩步：排名融合（rank fusion）負責合併、去重；重新排序用重新排序模型（reranker）打分數篩選。全文檢索英文是 full-text search。"
+  },
+  {
+    "title": "情境式檢索：替每個塊補上說明",
+    "kind": "example",
+    "bullets": [
+      "Anthropic 指出：切塊後，單一塊可能丟失上下文、少了關鍵資訊",
+      "情境式檢索（Contextual Retrieval）：先替每塊加說明，通常 50–100 token",
+      "加好說明後，才做嵌入和 BM25 索引；檢索失敗率看前 20 個結果",
+      "Anthropic 失敗率：基準 5.7%→情境嵌入 3.7%→加情境 BM25 2.9%→加重排 1.9%",
+      "本 wiki 解讀：降幅是相對基準的比例、不可相加；筆記未記資料集與測試條件"
+    ],
+    "example": "Anthropic 的示範例子（ACME 公司 2023 Q2）：找到的塊只寫「公司營收比上一季成長 3%」，看不出是哪家公司、哪一季。",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/contextual-retrieval.md",
+      "concepts/chunking.md"
+    ],
+    "note": "先講例子，再講解法。說明是在建索引之前自動加上的。檢索失敗率是前 20 個檢索結果裡找不到相關內容的比例，衡量的是檢索階段，不是 LLM 最後答錯的比例。"
+  },
+  {
+    "title": "RAG 的限制與適用情況",
+    "kind": "content",
+    "bullets": [
+      "Wikipedia：RAG 不能完全防止幻覺（hallucination），LLM 仍可能編造",
+      "Wikipedia：LLM 不一定知道資訊不足，該說「不知道」時可能照答",
+      "Wikipedia：可能撈到誤導性來源、斷章取義，或混合新舊資訊",
+      "適用（Wikipedia）：要用非公開、特定領域或較新資訊時，可靠檢索補充",
+      "Anthropic 2024 建議（非通則）：小於 20 萬 token（約 500 頁）可全放提示"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-overview.md",
+      "sources/02_wikipedia_rag.md",
+      "sources/05_anthropic_contextual_retrieval.md"
+    ],
+    "note": "最後一點指的是整個知識庫的大小：在這個範圍內，可以把整個知識庫放進提示（prompt），不用 RAG。要說清楚這是 Anthropic 2024 年文章的建議，不是通則。"
+  },
+  {
+    "title": "小測驗：RAG 流程、分塊與檢索",
+    "kind": "quiz",
+    "bullets": [
+      "先自己選答案，再看解析"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [
+      {
+        "q": "依 Gao 等人綜述，基礎版 RAG 分成哪三個階段？",
+        "options": [
+          "索引、檢索、生成",
+          "分塊、微調、生成",
+          "檢索、重新排序、更新外部資料"
+        ],
+        "answer": 0,
+        "why": "Gao 等人綜述把基礎版 RAG 分成索引、檢索、生成；其他來源的劃分和命名不同。"
+      },
+      {
+        "q": "和大塊相比，小塊的取捨是什麼？",
+        "options": [
+          "保留較多上下文，但佔掉輸入長度",
+          "比較聚焦，但可能缺少上下文",
+          "一定不會漏掉任何關鍵資訊"
+        ],
+        "answer": 1,
+        "why": "小塊比較聚焦，但可能缺少上下文；大塊能保留上下文，但會混入無關內容、佔掉輸入長度。"
+      },
+      {
+        "q": "在 Anthropic 文章的做法中，哪一項是重新排序？",
+        "options": [
+          "把 BM25 和向量搜尋的結果合併、去重",
+          "把文件切成固定長度的塊",
+          "用模型替每個塊打相關性分數來篩選"
+        ],
+        "answer": 2,
+        "why": "重新排序是用模型打分數篩選；合併、去重是排名融合，兩者是不同步驟。"
+      }
+    ],
+    "sources": [
+      "concepts/rag-overview.md",
+      "concepts/rag-pipeline.md",
+      "concepts/chunking.md",
+      "concepts/hybrid-search.md",
+      "concepts/reranking.md"
+    ],
+    "note": "每題先讓聽眾想一下再公布答案。可順便複習：RAG 是讓 LLM 回答前先參考權威的外部知識庫（AWS 定義）；混合搜尋是向量搜尋加全文檢索後合併結果（S02 筆記）。"
+  },
+  {
+    "title": "總結：RAG 重點回顧",
+    "kind": "summary",
+    "bullets": [
+      "為什麼：Gao 等人綜述點出 LLM 幻覺、知識過時、推理不透明",
+      "是什麼（AWS 定義）：讓 LLM 回答前先參考權威的外部知識庫",
+      "流程（AWS 分法，他者不同）：建資料、檢索、擴充提示、更新資料",
+      "進階版 RAG：檢索前改善索引與問題；檢索後重排、壓縮篩選上下文",
+      "限制（Wikipedia）：RAG 不能完全防止幻覺"
+    ],
+    "example": "",
+    "table": [],
+    "quiz": [],
+    "sources": [
+      "concepts/rag-overview.md",
+      "concepts/rag-pipeline.md",
+      "concepts/rag-paradigms.md"
+    ],
+    "note": "照「為什麼、是什麼、怎麼運作、進階做法、限制」的順序串一次。提醒流程這裡用 AWS 的四步，前面介紹過的其他來源分法不同。"
+  }
+]
